@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#075f4b" />
+  <title>Nederlands Samen — تعلم الهولندية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="ambient ambient-3"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Nederlands Samen">
+      <span class="brand-mark"><span>N</span></span>
+      <span>
+        <strong>Nederlands Samen</strong>
+        <small>تعلم الهولندية خطوة بخطوة</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <div class="xp-pill"><span>✦</span><b id="xpTop">0 XP</b></div>
+      <button class="icon-btn" id="soundToggle" aria-label="Geluid aan/uit" title="Geluid"><span>🔊</span></button>
+      <button class="profile-btn" aria-label="Profiel">
+        <span class="avatar">م</span>
+        <span class="profile-copy"><strong>Mijn leerpad</strong><small id="streakTop">🔥 1 dag</small></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse-dot"></span> Nederlands leren vanuit het Arabisch</div>
+        <h1>Nederlands leren,<br><span>zonder te verdwalen.</span></h1>
+        <p class="hero-nl">Leer woorden die je écht nodig hebt. Luister naar de uitspraak, begrijp de Arabische betekenis en oefen in korte, duidelijke lessen.</p>
+        <p class="hero-ar" dir="rtl" lang="ar">تعلّم الكلمات التي تحتاجها فعلاً. استمع إلى النطق، افهم المعنى بالعربية وتدرّب من خلال دروس قصيرة وواضحة.</p>
+
+        <div class="hero-actions">
+          <button class="primary-btn magnetic" data-scroll="#learn-hub">Start met leren <span>→</span></button>
+          <button class="secondary-btn magnetic" id="dailyWordBtn"><span>🔊</span> Woord van vandaag</button>
+        </div>
+
+        <div class="mini-stats">
+          <div><strong>15</strong><span>thema's</span></div>
+          <div><strong>180+</strong><span>woorden & zinnen</span></div>
+          <div><strong>100%</strong><span>gratis oefenen</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card-wrap reveal">
+        <div class="orbital orbit-1"></div>
+        <div class="orbital orbit-2"></div>
+        <div class="hero-card floating glass">
+          <div class="hero-card-top">
+            <span class="lesson-chip">Vandaag · Begroeten</span>
+            <button class="round-audio" data-speak="Goedemorgen" aria-label="Luister naar Goedemorgen">🔊</button>
+          </div>
+          <span class="tiny-label">NEDERLANDS</span>
+          <h2>Goedemorgen!</h2>
+          <div class="sound-line">
+            <span>/ˌɣu.dəˈmɔr.ɣə(n)/</span>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="translation-panel" dir="rtl">
+            <span>العربية</span>
+            <strong>صباح الخير!</strong>
+            <small>تُقال في الصباح عند تحية شخص ما</small>
+          </div>
+          <button class="practice-btn" data-speak="Goedemorgen"><span class="mic">◉</span> Luister & herhaal</button>
+        </div>
+
+        <div class="float-tag tag-one"><span class="tag-icon">🇳🇱</span><b>Alsjeblieft</b><span>من فضلك</span></div>
+        <div class="float-tag tag-two"><span class="tag-icon">✨</span><b>Goed bezig!</b><span>أحسنت!</span></div>
+        <div class="float-tag tag-three"><span class="tag-icon">💬</span><b>Hoe gaat het?</b><span>كيف حالك؟</span></div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="learn-hub">
+      <div class="dashboard reveal">
+        <div class="dashboard-main">
+          <div>
+            <span class="section-kicker">VANDAAG</span>
+            <h2>Jouw leerdoel</h2>
+            <p>Voltooi één les en oefen vijf woorden.</p>
+          </div>
+          <div class="goal-strip">
+            <div class="goal-progress"><i id="goalBar"></i></div>
+            <strong id="goalText">0 / 2 taken</strong>
+          </div>
+        </div>
+        <div class="dash-tile">
+          <span class="dash-icon">🔥</span>
+          <div><strong id="streakCount">1 dag</strong><small>leerreeks</small></div>
+        </div>
+        <div class="dash-tile">
+          <span class="dash-icon">✦</span>
+          <div><strong id="xpCount">0 XP</strong><small>verdiend</small></div>
+        </div>
+        <div class="dash-tile progress-tile">
+          <div class="progress-ring" id="progressRing" style="--progress:0">
+            <div><strong id="progressPercent">0%</strong><span>lessen</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lessons-section" id="lessons">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">LEER OP JOUW TEMPO</span>
+          <h2>15 praktische lessen</h2>
+          <p>Van de eerste begroeting tot dokter, werk, administratie en dagelijkse gesprekken.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Alles</button>
+          <button class="pill" data-filter="beginner">Basis</button>
+          <button class="pill" data-filter="daily">Dagelijks</button>
+          <button class="pill" data-filter="important">Belangrijk</button>
+        </div>
+      </div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <section class="section categories-section">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">SNEL NAAR EEN ONDERWERP</span>
+          <h2>Ontdek woorden per thema</h2>
+        </div>
+      </div>
+      <div class="topic-strip reveal" id="topicStrip"></div>
+    </section>
+
+    <section class="section phrase-section" id="phrases">
+      <div class="phrase-card reveal">
+        <div class="phrase-copy">
+          <span class="section-kicker light">ZIN VAN DE DAG</span>
+          <div class="quote-mark">“</div>
+          <h2 id="dailyPhraseNl">Kunt u iets langzamer praten?</h2>
+          <p id="dailyPhraseAr" dir="rtl" lang="ar">هل يمكنك التحدث ببطء أكثر؟</p>
+          <div class="phrase-actions">
+            <button class="white-btn magnetic" id="speakPhraseBtn">🔊 Beluister</button>
+            <button class="ghost-light-btn magnetic" id="newPhraseBtn">Andere zin ↻</button>
+          </div>
+        </div>
+        <div class="conversation">
+          <div class="chat-head"><span class="online-dot"></span> Voorbeeldgesprek</div>
+          <div class="bubble me"><small>Nederlands</small><strong>Goedemiddag, kunt u mij helpen?</strong></div>
+          <div class="bubble them" dir="rtl"><small>العربية</small><strong>مساء الخير، هل يمكنك مساعدتي؟</strong></div>
+          <div class="bubble me"><small>Nederlands</small><strong>Natuurlijk. Wat heeft u nodig?</strong></div>
+          <div class="bubble them" dir="rtl"><small>العربية</small><strong>بالطبع. ماذا تحتاج؟</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section vocabulary-section" id="words">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">WOORDENBIBLIOTHEEK</span>
+          <h2>Zoek een woord</h2>
+          <p>Zoek in Nederlands of Arabisch en beluister meteen de uitspraak.</p>
+        </div>
+      </div>
+      <div class="search-shell reveal">
+        <span>⌕</span>
+        <input id="wordSearch" type="search" placeholder="Zoek: dokter, ماء, trein..." autocomplete="off">
+        <button id="clearSearch" aria-label="Wis zoekopdracht">×</button>
+      </div>
+      <div class="word-library" id="wordLibrary"></div>
+      <button class="secondary-btn load-more" id="showMoreWords">Meer woorden tonen ↓</button>
+    </section>
+
+    <section class="section flash-section">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">SNEL OEFENEN</span>
+          <h2>Interactieve woordkaarten</h2>
+          <p>Tik op een kaart voor de Arabische betekenis. Gebruik de luidspreker om de Nederlandse uitspraak te horen.</p>
+        </div>
+        <button class="secondary-btn compact" id="shuffleCards">↻ Schud kaarten</button>
+      </div>
+      <div class="flashcards" id="flashcards"></div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="quiz-shell reveal">
+        <div class="quiz-intro">
+          <span class="section-kicker">KENNISCHECK</span>
+          <h2>Test wat je onthoudt</h2>
+          <p>Elke quiz kiest verschillende woorden. Fouten zijn juist handig: zo ontdek je wat je nog moet herhalen.</p>
+          <div class="quiz-score"><span>Beste score</span><strong id="bestScore">0 / 8</strong></div>
+          <div class="quiz-score"><span>Deze ronde</span><strong id="liveScore">0 punten</strong></div>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <span id="quizCounter">Vraag 1 van 8</span>
+            <div class="quiz-progress"><i id="quizBar"></i></div>
+          </div>
+          <p class="quiz-label">Wat betekent dit?</p>
+          <h3 id="quizWord">Dank je wel</h3>
+          <button class="listen-inline" id="quizListen">🔊 Luister naar uitspraak</button>
+          <div class="answers" id="answers"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <button class="primary-btn full hidden" id="nextQuestion">Volgende vraag →</button>
+          <button class="primary-btn full hidden" id="restartQuiz">Nieuwe quiz ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tips-section">
+      <div class="section-heading reveal">
+        <div><span class="section-kicker">SLIMMER LEREN</span><h2>Kleine gewoontes, sneller resultaat</h2></div>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-card reveal"><span>01</span><div class="tip-icon">🎧</div><h3>Luister eerst</h3><p>Beluister een woord twee keer voordat je het zelf uitspreekt.</p><p class="ar" dir="rtl">استمع إلى الكلمة مرتين قبل أن تنطقها بنفسك.</p></article>
+        <article class="tip-card reveal"><span>02</span><div class="tip-icon">🗣️</div><h3>Spreek hardop</h3><p>Je mond moet wennen aan Nederlandse klanken zoals ui, eu, g en sch.</p><p class="ar" dir="rtl">يجب أن يعتاد فمك على الأصوات الهولندية الجديدة.</p></article>
+        <article class="tip-card reveal"><span>03</span><div class="tip-icon">📅</div><h3>Elke dag 10 minuten</h3><p>Korte dagelijkse herhaling werkt beter dan één lange sessie.</p><p class="ar" dir="rtl">التكرار اليومي القصير أفضل من جلسة طويلة واحدة.</p></article>
+        <article class="tip-card reveal"><span>04</span><div class="tip-icon">🧠</div><h3>Gebruik hele zinnen</h3><p>Leer niet alleen “brood”, maar ook “Ik wil graag brood”.</p><p class="ar" dir="rtl">لا تتعلم كلمة فقط، بل تعلمها داخل جملة كاملة.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav">
+    <a href="#home" class="active"><span>⌂</span><small>Home</small></a>
+    <a href="#lessons"><span>▤</span><small>Lessen</small></a>
+    <a href="#words"><span>◫</span><small>Woorden</small></a>
+    <a href="#quiz"><span>✓</span><small>Quiz</small></a>
+  </nav>
+
+  <div class="modal" id="lessonModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Sluiten">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-mark"><span>N</span></span><span><strong>Nederlands Samen</strong><small>التعلم خطوة بخطوة</small></span></div>
+    <p>Rustig leren. Veel herhalen. Elke dag een beetje beter.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
